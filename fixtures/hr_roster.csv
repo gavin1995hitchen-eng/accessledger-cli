@@ -1,0 +1,13 @@
+employee_id,email,full_name,department,manager_email,employment_status,start_date,termination_date
+EMP-1001,alex.chen@example.com,Alex Chen,Engineering,nina.patel@example.com,Active,2024-03-11,
+EMP-1002,nina.patel@example.com,Nina Patel,Engineering,nina.patel@example.com,Active,2023-01-15,
+EMP-1003,priya.nair@example.com,Priya Nair,Security,nina.patel@example.com,Active,2024-07-01,
+EMP-1004,sam.rodriguez@example.com,Sam Rodriguez,Platform,nina.patel@example.com,Active,2025-02-03,
+EMP-1005,maya.lin@example.com,Maya Lin,Product,dana.kim@example.com,Active,2024-11-18,
+EMP-1006,dana.kim@example.com,Dana Kim,Operations,dana.kim@example.com,Active,2022-09-05,
+EMP-1007,liam.brooks@example.com,Liam Brooks,Customer Success,dana.kim@example.com,Active,2025-05-12,
+EMP-1008,chloe.martin@example.com,Chloe Martin,Finance,dana.kim@example.com,Active,2024-04-22,
+EMP-1009,omar.hassan@example.com,Omar Hassan,Engineering,nina.patel@example.com,Active,2025-09-01,
+EMP-1010,elena.rostova@example.com,Elena Rostova,Engineering,nina.patel@example.com,Terminated,2023-08-14,2026-11-15
+EMP-1011,jordan.blake@example.com,Jordan Blake,Sales,dana.kim@example.com,Terminated,2024-01-22,2026-12-01
+EMP-1012,dev.kapoor@example.com,Dev Kapoor,Security,priya.nair@example.com,Active,2026-06-15,

@@ -1,0 +1,9 @@
+login,email,name,role,account_type,mfa_enabled,last_active_utc
+alex-chen,alex.chen@example.com,Alex Chen,member,member,true,2027-01-03T15:20:00Z
+nina-patel,nina.patel@example.com,Nina Patel,admin,member,true,2027-01-03T17:05:00Z
+priya-nair,priya.nair@example.com,Priya Nair,admin,member,true,2027-01-02T11:40:00Z
+sam-rodriguez,sam.rodriguez@example.com,Sam Rodriguez,member,member,false,2026-12-27T09:10:00Z
+omar-hassan,omar.hassan@example.com,Omar Hassan,member,member,true,2026-12-30T18:55:00Z
+elena-rostova,elena.rostova@example.com,Elena Rostova,member,member,true,2026-11-13T16:12:00Z
+contractor-mike,mike.external@example.com,Mike Vance (Contractor),collaborator,outside_collaborator,true,2026-09-10T12:00:00Z
+dev-kapoor,dev.kapoor@example.com,Dev Kapoor,member,member,true,2027-01-01T10:00:00Z

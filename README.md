@@ -1,0 +1,100 @@
+# accessledger-cli
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)
+![Dependencies: Zero](https://img.shields.io/badge/dependencies-stdlib--only-047857.svg)
+
+> *Note: CI badge points to `gavin1995hitchen-eng/accessledger-cli` and activates once the repository is published.*
+
+Zero-dependency, read-only Python 3.10+ CLI extractor pack for **SOC 2 (`CC6.1`, `CC6.2`, `CC6.3`)** and **ISO/IEC 27001:2022 (`A.5.15`, `A.5.18`)** quarterly user access reviews.
+
+Normalizes user exports from **GitHub**, **AWS IAM**, **Google Workspace**, and **Slack** into a single deterministic schema with a `manifest.json` and GNU `sha256sum -c` compatible `SHA256SUMS.txt`.
+
+## Security & Read-Only Guarantee
+
+- **Zero pip dependencies:** Uses Python 3.10+ standard library only (`csv`, `json`, `hashlib`, `subprocess`, `argparse`, `base64`). Inspect the entire extractor in one file: [`accessledger_extract.py`](accessledger_extract.py).
+- **Zero secrets handled or stored:** Delegates live authentication strictly to your existing local `gh` and `aws` CLI sessions. Never reads, prints, or writes API tokens, passwords, or AWS secret keys.
+- **Strictly read-only:** Only calls read/report endpoints (`gh api` GET requests; `aws iam generate-credential-report` and `aws iam get-credential-report`). Never modifies IAM users, org membership, or workspace settings.
+- **Zero outbound telemetry:** Runs completely offline for CSV normalization, `--dry-run`, `bundle`, and `verify`.
+
+## Quick Start (Dry-Run in < 1 Second)
+
+No credentials or cloud accounts required. Uses synthetic Q1 2027 `@example.com` fixtures included in [`fixtures/`](fixtures/):
+
+```bash
+# Export a complete normalized bundle with SHA256SUMS.txt and manifest.json
+python3 accessledger_extract.py bundle --dry-run --out ./bundle-q1-2027
+
+# Verify file integrity (exits non-zero if any file is missing, modified, or added)
+python3 accessledger_extract.py verify --dir ./bundle-q1-2027
+
+# Also compatible with standard GNU coreutils
+cd ./bundle-q1-2027 && sha256sum -c SHA256SUMS.txt
+
+# Export post-revocation synthetic fixtures for Before/After closure testing
+python3 accessledger_extract.py bundle --dry-run --phase post --out ./bundle-q1-2027-after
+```
+
+## Subcommands
+
+| Subcommand | Mode | Description |
+|---|---|---|
+| `github` | `--org <org>` (via `gh api`) / `--input <csv>` / `--dry-run` | Exports org members, admins, outside collaborators, and 2FA-disabled users. |
+| `aws-iam` | Live (via `aws iam`) / `--input <csv>` / `--dry-run` | Generates and decodes the AWS IAM Credential Report (metadata only, no secrets). |
+| `google-workspace` | `--input <csv>` / `--dry-run` | Normalizes a Google Admin Console user export CSV. |
+| `slack` | `--input <csv>` / `--dry-run` | Normalizes a Slack workspace members export CSV. |
+| `bundle` | `--dry-run` or live/input flags + `--out <dir>` | Exports normalized CSVs + deterministic `manifest.json` + `SHA256SUMS.txt`. |
+| `verify` | `--dir <dir>` | Verifies every hash in `SHA256SUMS.txt`, rejects path traversal, missing, altered, duplicate, or unexpected extra files (`--allow-extra` to ignore extras). |
+
+### Live Read-Only Usage Examples
+
+```bash
+# GitHub (requires local `gh auth login` with read:org scope)
+python3 accessledger_extract.py github --org your-org --out ./raw/github_members.csv
+
+# AWS IAM (requires read-only iam:GenerateCredentialReport & iam:GetCredentialReport)
+python3 accessledger_extract.py aws-iam --out ./raw/aws_iam_credential_report.csv
+
+# Google Workspace & Slack (normalize manually exported Admin CSVs offline)
+python3 accessledger_extract.py google-workspace --input ./exports/google_users.csv --out ./raw/google_workspace_users.csv
+python3 accessledger_extract.py slack --input ./exports/slack_members.csv --out ./raw/slack_members.csv
+```
+
+### Deterministic Bundling
+
+`manifest.json` records `generated_at_utc`, row counts, SHA-256 hashes, byte sizes, and control mappings (`CC6.1`, `CC6.2`, `CC6.3`, `A.5.15`, `A.5.18`). For reproducible bundles:
+
+- In `--dry-run` mode, the timestamp defaults to `2027-01-04T00:00:00Z` unless `--timestamp` or `SOURCE_DATE_EPOCH` is set.
+- All CSVs and JSON files use UTF-8 (no BOM) and LF (`\n`) line endings so `SHA256SUMS.txt` matches identically across Linux, macOS, and Windows.
+- Live runs default to current UTC time (truncated to seconds) unless overridden via `--timestamp` or `SOURCE_DATE_EPOCH`.
+
+## Normalized CSV Schema
+
+Every subcommand emits the same RFC-4180 CSV header:
+
+```text
+system,account_id,email,display_name,role,is_admin,account_type,status,mfa_enabled,last_active_utc,key_age_days,source_notes
+```
+
+## Development & Tests
+
+```bash
+python3 -m py_compile accessledger_extract.py
+uv run --with pytest pytest
+uvx ruff check accessledger_extract.py tests/test_extract.py
+```
+
+## Maintained by AccessLedger
+
+Maintained by **AccessLedger** â€” Zero-Upload SOC 2 & ISO 27001 Quarterly User Access Review Reconciliation & Closure Engine:
+- **Commercial Web App:** `https://accessledger.workers.dev` *(placeholder â€” update URL after Cloudflare Workers deployment)*
+- Works seamlessly offline: drop the CSVs produced by this MIT CLI into AccessLedger to run HR roster cross-matching, QoQ diffs, review sign-off, Before/After revocation closure proof, and tamper-evident auditor ZIP exports inside your browser (0 bytes uploaded).
+
+## Non-Attestation & Non-Legal-Advice Disclaimer
+
+`accessledger-cli` is an operational data-extraction, normalization, and integrity-hashing utility mapped to SOC 2 (`CC6.1`, `CC6.2`, `CC6.3`) and ISO/IEC 27001:2022 (`A.5.15`, `A.5.18`). It does **not** constitute a SOC 2 or ISO 27001 attestation, auditor sign-off, security certification, or legal advice. Always confirm evidence scope and sampling requirements directly with your independent auditor or qualified counsel.
+
+## License
+
+[MIT](LICENSE) â€” Copyright (c) 2026 AccessLedger Contributors.
+

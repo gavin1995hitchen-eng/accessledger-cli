@@ -1,0 +1,13 @@
+First Name [Required],Last Name [Required],Email Address [Required],Status [READ ONLY],Last Sign In [READ ONLY],2sv Enrolled,2sv Enforced,Admin,Org Unit Path
+Alex,Chen,alex.chen@example.com,Active,2027-01-05 14:00:00,True,True,False,/Engineering
+Nina,Patel,nina.patel@example.com,Active,2027-01-05 16:30:00,True,True,True,/Engineering
+Priya,Nair,priya.nair@example.com,Active,2027-01-05 08:45:00,True,True,True,/Security
+Sam,Rodriguez,sam.rodriguez@example.com,Active,2027-01-05 12:20:00,True,True,False,/Platform
+Maya,Lin,maya.lin@example.com,Active,2027-01-05 10:15:00,True,True,False,/Product
+Dana,Kim,dana.kim@example.com,Active,2027-01-05 17:10:00,True,True,True,/Operations
+Liam,Brooks,liam.brooks@example.com,Active,2027-01-05 15:00:00,True,True,False,/Support
+Chloe,Martin,chloe.martin@example.com,Active,2027-01-05 11:05:00,True,True,False,/Finance
+Omar,Hassan,omar.hassan@example.com,Active,2027-01-05 09:00:00,True,True,False,/Engineering
+Jordan,Blake,jordan.blake@example.com,Suspended,2026-11-30 16:50:00,False,False,False,/Offboarded
+Elena,Rostova,elena.rostova@example.com,Suspended,2026-11-15 17:00:00,True,True,False,/Offboarded
+Dev,Kapoor,dev.kapoor@example.com,Active,2027-01-05 09:00:00,True,True,False,/Security
