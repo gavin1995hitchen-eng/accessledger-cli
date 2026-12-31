@@ -4,7 +4,6 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)
 ![Dependencies: Zero](https://img.shields.io/badge/dependencies-stdlib--only-047857.svg)
 
-> *Note: CI badge points to `gavin1995hitchen-eng/accessledger-cli` and activates once the repository is published.*
 
 Zero-dependency, read-only Python 3.10+ CLI extractor pack for **SOC 2 (`CC6.1`, `CC6.2`, `CC6.3`)** and **ISO/IEC 27001:2022 (`A.5.15`, `A.5.18`)** quarterly user access reviews.
 
@@ -87,7 +86,7 @@ uvx ruff check accessledger_extract.py tests/test_extract.py
 ## Maintained by AccessLedger
 
 Maintained by **AccessLedger** â€” Zero-Upload SOC 2 & ISO 27001 Quarterly User Access Review Reconciliation & Closure Engine:
-- **Commercial Web App:** `https://accessledger.workers.dev` *(placeholder â€” update URL after Cloudflare Workers deployment)*
+- **Commercial Web App (Live):** [https://accessledger.cojenapps.workers.dev](https://accessledger.cojenapps.workers.dev)
 - Works seamlessly offline: drop the CSVs produced by this MIT CLI into AccessLedger to run HR roster cross-matching, QoQ diffs, review sign-off, Before/After revocation closure proof, and tamper-evident auditor ZIP exports inside your browser (0 bytes uploaded).
 
 ## Non-Attestation & Non-Legal-Advice Disclaimer
@@ -97,4 +96,3 @@ Maintained by **AccessLedger** â€” Zero-Upload SOC 2 & ISO 27001 Quarterly 
 ## License
 
 [MIT](LICENSE) â€” Copyright (c) 2026 AccessLedger Contributors.
-
