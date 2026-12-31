@@ -4,7 +4,6 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)
 ![Dependencies: Zero](https://img.shields.io/badge/dependencies-stdlib--only-047857.svg)
 
-
 Zero-dependency, read-only Python 3.10+ CLI extractor pack for **SOC 2 (`CC6.1`, `CC6.2`, `CC6.3`)** and **ISO/IEC 27001:2022 (`A.5.15`, `A.5.18`)** quarterly user access reviews.
 
 Normalizes user exports from **GitHub**, **AWS IAM**, **Google Workspace**, and **Slack** into a single deterministic schema with a `manifest.json` and GNU `sha256sum -c` compatible `SHA256SUMS.txt`.
@@ -32,6 +31,33 @@ cd ./bundle-q1-2027 && sha256sum -c SHA256SUMS.txt
 
 # Export post-revocation synthetic fixtures for Before/After closure testing
 python3 accessledger_extract.py bundle --dry-run --phase post --out ./bundle-q1-2027-after
+```
+
+## Use as a GitHub Action
+
+Run a read-only access review snapshot and verify its `SHA256SUMS.txt` on a quarterly schedule (requires zero extra pip installs):
+
+```yaml
+name: Quarterly Access Review Snapshot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 9 1 1,4,7,10 *' # First day of each quarter
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Extract read-only evidence bundle
+        uses: gavin1995hitchen-eng/accessledger-cli@v0.2.0
+        with:
+          mode: 'live'
+          github-org: 'your-org'
+          include-aws: 'false'
+          out-dir: './accessledger-bundle'
+      # Test offline with synthetic @example.com data using mode: 'dry-run' (default)
 ```
 
 ## Subcommands
@@ -85,7 +111,7 @@ uvx ruff check accessledger_extract.py tests/test_extract.py
 
 ## Maintained by AccessLedger
 
-Maintained by **AccessLedger** â€” Zero-Upload SOC 2 & ISO 27001 Quarterly User Access Review Reconciliation & Closure Engine:
+Maintained by **AccessLedger** — Zero-Upload SOC 2 & ISO 27001 Quarterly User Access Review Reconciliation & Closure Engine:
 - **Commercial Web App (Live):** [https://accessledger.cojenapps.workers.dev](https://accessledger.cojenapps.workers.dev)
 - Works seamlessly offline: drop the CSVs produced by this MIT CLI into AccessLedger to run HR roster cross-matching, QoQ diffs, review sign-off, Before/After revocation closure proof, and tamper-evident auditor ZIP exports inside your browser (0 bytes uploaded).
 
@@ -95,4 +121,4 @@ Maintained by **AccessLedger** â€” Zero-Upload SOC 2 & ISO 27001 Quarterly 
 
 ## License
 
-[MIT](LICENSE) â€” Copyright (c) 2026 AccessLedger Contributors.
+[MIT](LICENSE) — Copyright (c) 2026 AccessLedger Contributors.

@@ -1,0 +1,80 @@
+name: 'AccessLedger Access Review Extractor'
+description: 'Read-only SOC 2 (CC6.1-CC6.3) & ISO 27001 (A.5.15/A.5.18) user access review CSV extractor & SHA-256 verifier.'
+author: 'AccessLedger'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  mode:
+    description: 'Execution mode: "dry-run" (offline synthetic @example.com fixtures) or "live" (read-only gh/aws CLI calls).'
+    required: false
+    default: 'dry-run'
+  github-org:
+    description: 'GitHub organization slug for read-only member/admin/collaborator extraction (used when mode is "live").'
+    required: false
+    default: ''
+  out-dir:
+    description: 'Output directory for normalized CSVs, manifest.json, and SHA256SUMS.txt.'
+    required: false
+    default: './accessledger-bundle'
+  phase:
+    description: 'Fixture phase for dry-run mode: "pre" or "post".'
+    required: false
+    default: 'pre'
+  include-aws:
+    description: 'Set to "true" to run live read-only AWS IAM credential report extraction (used when mode is "live").'
+    required: false
+    default: 'false'
+
+outputs:
+  bundle-dir:
+    description: 'Path to the verified evidence bundle directory.'
+    value: ${{ inputs.out-dir }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run read-only extraction and verify SHA-256 checksums
+      shell: bash
+      env:
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_GITHUB_ORG: ${{ inputs.github-org }}
+        INPUT_OUT_DIR: ${{ inputs.out-dir }}
+        INPUT_PHASE: ${{ inputs.phase }}
+        INPUT_INCLUDE_AWS: ${{ inputs.include-aws }}
+        ACTION_DIR: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        if ! command -v python3 >/dev/null 2>&1; then
+          echo "::error::python3 (3.10+) is required to run AccessLedger Access Review Extractor."
+          exit 1
+        fi
+
+        SCRIPT="${ACTION_DIR}/accessledger_extract.py"
+        if [ "${INPUT_MODE}" = "dry-run" ]; then
+          if [ "${INPUT_PHASE}" != "pre" ] && [ "${INPUT_PHASE}" != "post" ]; then
+            echo "::error::Invalid phase '${INPUT_PHASE}'. Expected 'pre' or 'post'."
+            exit 1
+          fi
+          python3 "${SCRIPT}" bundle --dry-run --phase "${INPUT_PHASE}" --out "${INPUT_OUT_DIR}"
+        elif [ "${INPUT_MODE}" = "live" ]; then
+          ARGS=(bundle --out "${INPUT_OUT_DIR}")
+          if [ -n "${INPUT_GITHUB_ORG}" ]; then
+            ARGS+=(--github-org "${INPUT_GITHUB_ORG}")
+          fi
+          if [ "${INPUT_INCLUDE_AWS}" = "true" ]; then
+            ARGS+=(--aws-iam-live)
+          fi
+          if [ -z "${INPUT_GITHUB_ORG}" ] && [ "${INPUT_INCLUDE_AWS}" != "true" ]; then
+            echo "::error::In live mode, specify github-org and/or set include-aws to 'true'."
+            exit 1
+          fi
+          python3 "${SCRIPT}" "${ARGS[@]}"
+        else
+          echo "::error::Invalid mode '${INPUT_MODE}'. Expected 'dry-run' or 'live'."
+          exit 1
+        fi
+
+        python3 "${SCRIPT}" verify --dir "${INPUT_OUT_DIR}"
