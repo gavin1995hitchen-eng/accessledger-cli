@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)
 ![Dependencies: Zero](https://img.shields.io/badge/dependencies-stdlib--only-047857.svg)
+[![NoLogin Verified](https://nologin.tools/badges/flat.svg)](https://nologin.tools/tool/accessledger-cojenapps-workers-dev "Verified by NoLoginTools.org")
 
 Zero-dependency, read-only Python 3.10+ CLI extractor pack for **SOC 2 (`CC6.1`, `CC6.2`, `CC6.3`)** and **ISO/IEC 27001:2022 (`A.5.15`, `A.5.18`)** quarterly user access reviews.
 
