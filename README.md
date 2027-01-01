@@ -5,6 +5,10 @@
 ![Dependencies: Zero](https://img.shields.io/badge/dependencies-stdlib--only-047857.svg)
 [![NoLogin Verified](https://nologin.tools/badges/flat.svg)](https://nologin.tools/tool/accessledger-cojenapps-workers-dev "Verified by NoLoginTools.org")
 
+[![Watch 33s AccessLedger Walkthrough](https://accessledger.cojenapps.workers.dev/media/accessledger-poster.png)](https://accessledger.cojenapps.workers.dev/#product-demo-video)
+
+*33s walkthrough embedded on [accessledger.cojenapps.workers.dev](https://accessledger.cojenapps.workers.dev/#product-demo-video) · Listed in [`abordage/awesome-mcp`](https://github.com/abordage/awesome-mcp) (PR #620) · Verified **Catalog Signals: A · 87/100 Security & Sandbox · 85/100 Product Power** on [nologin.tools](https://nologin.tools/tool/accessledger-cojenapps-workers-dev).*
+
 Zero-dependency, read-only Python 3.10+ CLI extractor pack for **SOC 2 (`CC6.1`, `CC6.2`, `CC6.3`)** and **ISO/IEC 27001:2022 (`A.5.15`, `A.5.18`)** quarterly user access reviews.
 
 Normalizes user exports from **GitHub**, **AWS IAM**, **Google Workspace**, and **Slack** into a single deterministic schema with a `manifest.json` and GNU `sha256sum -c` compatible `SHA256SUMS.txt`.
@@ -135,8 +139,12 @@ uvx ruff check accessledger_extract.py tests/test_extract.py
 ## Maintained by AccessLedger
 
 Maintained by **AccessLedger** — Zero-Upload SOC 2 & ISO 27001 Quarterly User Access Review Reconciliation & Closure Engine:
-- **Commercial Web App (Live):** [https://accessledger.cojenapps.workers.dev](https://accessledger.cojenapps.workers.dev)
+- **Commercial Web App (Live, 0 bytes uploaded):** [https://accessledger.cojenapps.workers.dev](https://accessledger.cojenapps.workers.dev) (per-finding remediation closure so role changes never close `MFA_MISSING`, `STALE_ACCESS`, `GHOST_TERMINATED`, or `ORPHAN_EXTERNAL`)
+- **Free Access Review CSV Templates (6 providers incl. Microsoft 365 & Okta):** [https://accessledger.cojenapps.workers.dev/guides/free-access-review-csv-templates.html](https://accessledger.cojenapps.workers.dev/guides/free-access-review-csv-templates.html)
+- **Microsoft 365 & Okta Quarterly Review Guide:** [https://accessledger.cojenapps.workers.dev/guides/microsoft-365-okta-quarterly-access-review.html](https://accessledger.cojenapps.workers.dev/guides/microsoft-365-okta-quarterly-access-review.html)
+- **vCISO & MSP Access Reviews Workflow:** [https://accessledger.cojenapps.workers.dev/solutions/vciso-msp-access-reviews.html](https://accessledger.cojenapps.workers.dev/solutions/vciso-msp-access-reviews.html)
 - Works seamlessly offline: drop the CSVs produced by this MIT CLI into AccessLedger to run HR roster cross-matching, QoQ diffs, review sign-off, Before/After revocation closure proof, and tamper-evident auditor ZIP exports inside your browser (0 bytes uploaded).
+- *Demo video narration uses `DataCraftsmanAustralia/piper-en_AU-librivox-medium` (CC BY 4.0; includes voice data by Jenny (Dioco)).*
 
 ## Non-Attestation & Non-Legal-Advice Disclaimer
 
