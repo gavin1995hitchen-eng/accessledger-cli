@@ -61,6 +61,28 @@ jobs:
       # Test offline with synthetic @example.com data using mode: 'dry-run' (default)
 ```
 
+## Use as an MCP Server (Claude / Cursor / Antigravity)
+
+Run the zero-dependency, read-only stdio MCP server (`accessledger_mcp.py`, Python 3.10+ stdlib only):
+
+```json
+{
+  "mcpServers": {
+    "accessledger": {
+      "command": "python3",
+      "args": ["/path/to/accessledger-cli/accessledger_mcp.py"]
+    }
+  }
+}
+```
+
+Tools exposed (strictly read-only):
+- `extract_access_review_bundle` — generates normalized CSVs + `manifest.json` + `SHA256SUMS.txt` (offline `dry-run` default or `live` via `gh`/`aws`) and verifies hashes immediately.
+- `verify_bundle_checksums` — detects missing, tampered, duplicate, symlinked, or unlisted files in a bundle directory.
+- `list_control_mappings` — returns SOC 2 (`CC6.1`–`CC6.3`), ISO/IEC 27001:2022 (`A.5.15`/`A.5.18`), normalized schema fields, and non-attestation disclaimer.
+
+Companion browser reconciliation engine (0 bytes uploaded, free up to 15 users / 2 systems; 50% off Startup license with code `Q1FOUNDER` → US$39.50 once): [https://accessledger.cojenapps.workers.dev](https://accessledger.cojenapps.workers.dev)
+
 ## Subcommands
 
 | Subcommand | Mode | Description |

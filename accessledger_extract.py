@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any
 
 TOOL_NAME = "accessledger-cli"
-TOOL_VERSION = "0.2.0"
+TOOL_VERSION = "0.3.0"
 SCHEMA_VERSION = "1.0.0"
 DEFAULT_FIXTURE_TIMESTAMP = "2027-01-04T00:00:00Z"
 
