@@ -5,11 +5,12 @@
 ![Dependencies: Zero](https://img.shields.io/badge/dependencies-stdlib--only-047857.svg)
 [![NoLogin Verified](https://nologin.tools/badges/flat.svg)](https://nologin.tools/tool/accessledger-cojenapps-workers-dev "Verified by NoLoginTools.org")
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gavin1995hitchen-eng-accessledger-cli-55543426/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gavin1995hitchen-eng-accessledger-cli-55543426)
+[![gavin1995hitchen-eng/accessledger-cli MCP server](https://glama.ai/mcp/servers/gavin1995hitchen-eng/accessledger-cli/badges/score.svg)](https://glama.ai/mcp/servers/gavin1995hitchen-eng/accessledger-cli)
 
 
 [![Watch 33s AccessLedger Walkthrough](https://accessledger.cojenapps.workers.dev/media/accessledger-poster.png)](https://accessledger.cojenapps.workers.dev/#product-demo-video)
 
-*33s walkthrough embedded on [accessledger.cojenapps.workers.dev](https://accessledger.cojenapps.workers.dev/#product-demo-video) · Listed in [`abordage/awesome-mcp`](https://github.com/abordage/awesome-mcp) (PR #620) · Verified **Catalog Signals: A · 87/100 Security & Sandbox · 85/100 Product Power** on [nologin.tools](https://nologin.tools/tool/accessledger-cojenapps-workers-dev).*
+*33s walkthrough embedded on [accessledger.cojenapps.workers.dev](https://accessledger.cojenapps.workers.dev/#product-demo-video) · Listed in [`abordage/awesome-mcp`](https://github.com/abordage/awesome-mcp) (PR #620) & [`TensorBlock/awesome-mcp-servers`](https://tensorblock.co/mcp/servers/github-gavin1995hitchen-eng-accessledger-cli-55543426) (PR #14522) · Published on [Open Project Directory (`93.25/100`)](https://unaveragetech.github.io/open-project-directory/project/accessledger/) · Verified **Catalog Signals: A · 87/100 Security & Sandbox · 85/100 Product Power** on [nologin.tools](https://nologin.tools/tool/accessledger-cojenapps-workers-dev).*
 
 Zero-dependency, read-only Python 3.10+ CLI extractor pack for **SOC 2 (`CC6.1`, `CC6.2`, `CC6.3`)** and **ISO/IEC 27001:2022 (`A.5.15`, `A.5.18`)** quarterly user access reviews.
 
@@ -83,9 +84,13 @@ Run the zero-dependency, read-only stdio MCP server (`accessledger_mcp.py`, Pyth
 ```
 
 Tools exposed (strictly read-only):
-- `extract_access_review_bundle` — generates normalized CSVs + `manifest.json` + `SHA256SUMS.txt` (offline `dry-run` default or `live` via `gh`/`aws`) and verifies hashes immediately.
+- `extract_access_review_bundle` — generates normalized CSVs + `manifest.json` + `SHA256SUMS.txt` and verifies hashes immediately. Supports offline `dry-run` synthetic fixtures across GitHub, AWS IAM, Google Workspace, and Slack, or `live` extraction via `github_org` and `aws_iam_live`. *(Google Workspace and Slack CSV normalization is handled by the companion `accessledger_extract.py` CLI.)*
 - `verify_bundle_checksums` — detects missing, tampered, duplicate, symlinked, or unlisted files in a bundle directory.
 - `list_control_mappings` — returns SOC 2 (`CC6.1`–`CC6.3`), ISO/IEC 27001:2022 (`A.5.15`/`A.5.18`), normalized schema fields, and non-attestation disclaimer.
+
+### Try & Inspect on Glama
+
+Browse the full tool schema, inspect quality scores, and test `accessledger-cli` online using [MCP Inspector](https://glama.ai/mcp/inspector) on the [Glama MCP Server listing](https://glama.ai/mcp/servers/gavin1995hitchen-eng/accessledger-cli).
 
 Companion browser reconciliation engine (0 bytes uploaded, free up to 15 users / 2 systems; 50% off Startup license with code `Q1FOUNDER` → US$39.50 once): [https://accessledger.cojenapps.workers.dev](https://accessledger.cojenapps.workers.dev)
 
@@ -144,6 +149,7 @@ Maintained by **AccessLedger** — Zero-Upload SOC 2 & ISO 27001 Quarterly User 
 - **Commercial Web App (Live, 0 bytes uploaded):** [https://accessledger.cojenapps.workers.dev](https://accessledger.cojenapps.workers.dev) (per-finding remediation closure so role changes never close `MFA_MISSING`, `STALE_ACCESS`, `GHOST_TERMINATED`, or `ORPHAN_EXTERNAL`)
 - **Free Access Review CSV Templates (6 providers incl. Microsoft 365 & Okta):** [https://accessledger.cojenapps.workers.dev/guides/free-access-review-csv-templates.html](https://accessledger.cojenapps.workers.dev/guides/free-access-review-csv-templates.html)
 - **Microsoft 365 & Okta Quarterly Review Guide:** [https://accessledger.cojenapps.workers.dev/guides/microsoft-365-okta-quarterly-access-review.html](https://accessledger.cojenapps.workers.dev/guides/microsoft-365-okta-quarterly-access-review.html)
+- **SOC 2 CC6.2 Terminated Employee & Ghost Account Guide:** [https://accessledger.cojenapps.workers.dev/guides/soc2-cc6-2-terminated-employee-access-review.html](https://accessledger.cojenapps.workers.dev/guides/soc2-cc6-2-terminated-employee-access-review.html)
 - **vCISO & MSP Access Reviews Workflow:** [https://accessledger.cojenapps.workers.dev/solutions/vciso-msp-access-reviews.html](https://accessledger.cojenapps.workers.dev/solutions/vciso-msp-access-reviews.html)
 - Works seamlessly offline: drop the CSVs produced by this MIT CLI into AccessLedger to run HR roster cross-matching, QoQ diffs, review sign-off, Before/After revocation closure proof, and tamper-evident auditor ZIP exports inside your browser (0 bytes uploaded).
 - *Demo video narration uses `DataCraftsmanAustralia/piper-en_AU-librivox-medium` (CC BY 4.0; includes voice data by Jenny (Dioco)).*
