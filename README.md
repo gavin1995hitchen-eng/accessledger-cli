@@ -4,6 +4,8 @@
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)
 ![Dependencies: Zero](https://img.shields.io/badge/dependencies-stdlib--only-047857.svg)
 [![NoLogin Verified](https://nologin.tools/badges/flat.svg)](https://nologin.tools/tool/accessledger-cojenapps-workers-dev "Verified by NoLoginTools.org")
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gavin1995hitchen-eng-accessledger-cli-55543426/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gavin1995hitchen-eng-accessledger-cli-55543426)
+
 
 [![Watch 33s AccessLedger Walkthrough](https://accessledger.cojenapps.workers.dev/media/accessledger-poster.png)](https://accessledger.cojenapps.workers.dev/#product-demo-video)
 
