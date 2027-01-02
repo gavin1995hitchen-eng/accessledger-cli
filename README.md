@@ -151,6 +151,7 @@ Maintained by **AccessLedger** — Zero-Upload SOC 2 & ISO 27001 Quarterly User 
 - **Microsoft 365 & Okta Quarterly Review Guide:** [https://accessledger.cojenapps.workers.dev/guides/microsoft-365-okta-quarterly-access-review.html](https://accessledger.cojenapps.workers.dev/guides/microsoft-365-okta-quarterly-access-review.html)
 - **SOC 2 CC6.2 Terminated Employee & Ghost Account Guide:** [https://accessledger.cojenapps.workers.dev/guides/soc2-cc6-2-terminated-employee-access-review.html](https://accessledger.cojenapps.workers.dev/guides/soc2-cc6-2-terminated-employee-access-review.html)
 - **vCISO & MSP Access Reviews Workflow:** [https://accessledger.cojenapps.workers.dev/solutions/vciso-msp-access-reviews.html](https://accessledger.cojenapps.workers.dev/solutions/vciso-msp-access-reviews.html)
+- **YouTube Walkthrough & Short:** [3:58 Full Walkthrough](https://youtu.be/VZRz1J-6zA8) · [Terminated Ghost Accounts Short](https://youtube.com/shorts/sWA0nfQBqDY)
 - Works seamlessly offline: drop the CSVs produced by this MIT CLI into AccessLedger to run HR roster cross-matching, QoQ diffs, review sign-off, Before/After revocation closure proof, and tamper-evident auditor ZIP exports inside your browser (0 bytes uploaded).
 - *Demo video narration uses `DataCraftsmanAustralia/piper-en_AU-librivox-medium` (CC BY 4.0; includes voice data by Jenny (Dioco)).*
 
