@@ -143,6 +143,18 @@ uv run --with pytest pytest
 uvx ruff check accessledger_extract.py tests/test_extract.py
 ```
 
+## Free (`accessledger-cli` MIT) vs Paid (`AccessLedger` Web)
+
+| Capability | Free (`accessledger-cli` MIT) | Free Web Tier | Paid (`Startup` / `vCISO`) |
+| --- | --- | --- | --- |
+| Read-only GitHub, AWS IAM, Google Workspace & Slack extractors | Included (MIT) | Upload CSVs manually | Upload CSVs manually |
+| `SHA256SUMS.txt` bundle creator & verifier + MCP server + GitHub Action | Included (MIT) | — | Included |
+| Browser reconciliation (5 rules: ghost, orphan, admin, MFA, stale) | **Not included** | Up to **15 users / 2 systems** | **Unlimited** users & systems |
+| Per-finding Before/After revocation closure proof | **Not included** | Preview (watermarked ZIP >15u) | **Un-watermarked auditor ZIP** |
+| QoQ diff engine (`accessledger-snapshot.json`) | **Not included** | — | **Included** |
+| Printable Executive HTML/PDF sign-off report | **Not included** | Watermarked >15u | **Un-watermarked** (`vCISO`: white-label) |
+| Unlimited client workspaces & multi-client CLI config | **Not included** | 1 workspace | `vCISO` tier (`US$149` / `US$74.50` w/ `Q1FOUNDER`) |
+
 ## Maintained by AccessLedger
 
 Maintained by **AccessLedger** — Zero-Upload SOC 2 & ISO 27001 Quarterly User Access Review Reconciliation & Closure Engine:
